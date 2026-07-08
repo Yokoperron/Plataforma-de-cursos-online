@@ -3,7 +3,10 @@ import "./App.css";
 
 function App() {
 
-  const [cursos, setCursos] = useState([]);
+  const [cursos, setCursos] = useState(() => {
+    return JSON.parse(localStorage.getItem("cursos")) || [];
+  }
+  );
 
   const [codigo, setCodigo] = useState("");
   const [nombre, setNombre] = useState("");
@@ -17,6 +20,14 @@ function App() {
 
 
   const [posicionEditar, setPosicionEditar] = useState(-1);
+
+  useEffect(() => {
+    let datos = JSON.parse(localStorage.getItem("cursos")) || [];
+    setCursos(datos);
+  }, []);
+  useEffect(() => {
+    localStorage.setItem("cursos", JSON.stringify(cursos));
+  }, [cursos]);
 
 function agregar(){
   let curso ={
